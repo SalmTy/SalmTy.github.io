@@ -139,14 +139,14 @@
       <thead><tr><th>Activity</th><th>Reference server</th><th>SalTyDB</th><th></th></tr></thead>
       <tbody>
         <tr><td>Sales total read right after a write (through rules)</td><td>2.1–2.2 s</td><td>10–29 ms</td><td class="win">75–210×</td></tr>
-        <tr><td>Writing 10,000 cells in one request</td><td>3.6–4.5 s</td><td>97–135 ms</td><td class="win">26–41×</td></tr>
-        <tr><td>Eight sessions reading totals, nobody writing</td><td>10 reads/s</td><td>2,150 reads/s</td><td class="win">210× more</td></tr>
-        <tr><td>Median read beside a session writing</td><td>1.1–1.2 s</td><td>9 ms</td><td class="win">120–140×</td></tr>
-        <tr><td>Start to the first answer</td><td>25 s</td><td>2.9 s</td><td class="win">9×</td></tr>
-        <tr><td>Creating a dimension of 20,000 elements</td><td>1.5 s</td><td>85–98 ms</td><td class="win">15–17×</td></tr>
+        <tr><td>Writing 10,000 cells in one request</td><td>3.7–3.9 s</td><td>93–97 ms</td><td class="win">40×</td></tr>
+        <tr><td>Eight sessions reading totals, nobody writing</td><td>9–11 reads/s</td><td>1,940–1,980 reads/s</td><td class="win">180–220× more</td></tr>
+        <tr><td>Median read beside a session writing</td><td>1.2–1.6 s</td><td>10–11 ms</td><td class="win">130–150×</td></tr>
+        <tr><td>Start to the first answer</td><td>20 s</td><td>2.8 s</td><td class="win">7×</td></tr>
+        <tr><td>Creating a dimension of 20,000 elements</td><td>1.6–1.7 s</td><td>87–95 ms</td><td class="win">17–19×</td></tr>
       </tbody>
     </table>
-    <p class="fine">Measured 2026-12-03/04 on one Intel Core i7-10750H laptop (6 cores, 32 GB), Windows 11; timings vary 25–30% run to run.
+    <p class="fine">Measured 2026-12-04/17 on one Intel Core i7-10750H laptop (6 cores, 32 GB), Windows 11; timings vary 25–30% run to run.
       SalTyDB is still behind on the first read of five of the 171 query shapes (long grids of rule-calculated measures) and ahead on all of them warm.
       Comparisons name no product. One machine and one synthetic model: other models and machines will differ.
       The full tables and method are in the <a href="https://github.com/SalmTy/SalTyDb#performance">README</a>.</p>
@@ -161,7 +161,7 @@
         <p class="sub">A planning database holds the figures a business closes its books on. Accuracy comes before speed: where the two servers disagree, the answer is worked out by hand from the cells, the rules and the hierarchy.</p>
       </div>
       <ul class="checks">
-        <li><b>2,536 tests</b> and <b>4,880 REST contract steps</b> replayed against a fresh server, most with expectations recorded from the reference server</li>
+        <li><b>2,597 tests</b> and <b>4,880 REST contract steps</b> replayed against a fresh server, most with expectations recorded from the reference server</li>
         <li><b>16 comparison models</b> built the same on both servers and compared answer by answer: ledgers, a loan book, a supply chain, an electricity network settled meter by meter, claims reserved by development triangles</li>
         <li><b>Crash and recovery</b>: torn log tails, interrupted checkpoints, damaged files, verified backups under concurrent writes</li>
         <li><b>Cluster chaos</b>: random faults while clients write; no acknowledged write lost, no increment counted twice</li>
